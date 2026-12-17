@@ -253,6 +253,7 @@ export default {
     });
 
     function finishIntro() {
+      if (introDone) return;
       driver.progress(0);
       progress.value = INTRO_PROGRESS;
       setMotion(INTRO_PROGRESS);
@@ -271,12 +272,13 @@ export default {
       window.addEventListener('pagehide', () => clearTimeout(safety), { once: true });
       setMotion(0);
       gsap.delayedCall(INTRO_DELAY, () => {
+        if (introDone) return; // safety net already released the page
         const intro = { value: 0 };
         gsap.to(intro, {
           value: INTRO_PROGRESS,
           duration: INTRO_DURATION,
           ease: 'none',
-          onUpdate: () => setMotion(intro.value),
+          onUpdate: () => !introDone && setMotion(intro.value),
           onComplete: finishIntro
         });
       });
