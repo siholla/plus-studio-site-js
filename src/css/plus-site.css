@@ -18,24 +18,16 @@ body .breaker-border {
 
 /* ------------------------------------------------------------
    WHAT'S INSIDE: card layout (src/modules/horizontal-scroll.js)
-   The list column was as tall as the whole card, so header + list
-   overflowed the 100vh panel and the bottom was clipped. The list now
-   takes only the space left under the header, and the rows share it.
+   The list column was set to the full card height, so header + list
+   could exceed the panel. The column now takes only the space left
+   under the header; rows keep their natural heights. Where the content
+   genuinely doesn't fit (measured on every refresh), the module switches
+   that viewport to the stacked layout instead of clipping it.
 ------------------------------------------------------------ */
 @media screen and (min-width: 768px) {
-  [data-horizontal-scroll-wrap] .product-card {
-    min-height: 0;
-  }
-  [data-horizontal-scroll-wrap] .list-c-list-holder,
-  [data-horizontal-scroll-wrap] .preview-container,
-  [data-horizontal-scroll-wrap] .preview-collection,
-  [data-horizontal-scroll-wrap] .preview-list {
-    flex: 1 1 0;
+  [data-horizontal-scroll-wrap] .list-c-list-holder {
+    flex: 1 1 auto;
     height: auto;
-    min-height: 0;
-  }
-  [data-horizontal-scroll-wrap] .preview-list > .preview-item {
-    flex: 1 1 0;
     min-height: 0;
   }
 }
