@@ -16,6 +16,13 @@ export function createScroll({ gsap, ScrollTrigger, reducedMotion }) {
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
+    // Pins change the page height after Lenis has measured it. Without this,
+    // Lenis keeps a stale scroll limit and clamps scrolling short of the end.
+    ScrollTrigger.addEventListener('refresh', resize);
+  }
+
+  function resize() {
+    lenis?.resize();
   }
 
   function raf(time) {
@@ -46,6 +53,7 @@ export function createScroll({ gsap, ScrollTrigger, reducedMotion }) {
   function destroy() {
     if (!lenis) return;
     gsap.ticker.remove(raf);
+    ScrollTrigger.removeEventListener('refresh', resize);
     lenis.destroy();
     lenis = null;
   }
