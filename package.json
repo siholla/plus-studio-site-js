@@ -1,0 +1,19 @@
+{
+  "name": "plus-studio-site-js",
+  "version": "1.0.0-dev.1",
+  "private": true,
+  "description": "Plus Studio marketing site: modular JS/CSS source and versioned builds",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "gsap": "3.15.0",
+    "lenis": "1.2.3"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

@@ -1,0 +1,66 @@
+/* Plus Studio site styles. Built into dist/v<version>/plus-site.min.css. */
+
+@import 'lenis/dist/lenis.css';
+@import './original-head.css';
+
+/* ------------------------------------------------------------
+   THEME (src/modules/theme.js)
+   The theme module sets --plus-border-color on <body> instead of writing
+   inline styles on every border element each frame.
+------------------------------------------------------------ */
+body {
+  --plus-border-color: #ffffff;
+}
+body .section-border,
+body .breaker-border {
+  background-color: var(--plus-border-color);
+}
+
+/* ------------------------------------------------------------
+   WHAT'S INSIDE: card layout (src/modules/horizontal-scroll.js)
+   The list column was as tall as the whole card, so header + list
+   overflowed the 100vh panel and the bottom was clipped. The list now
+   takes only the space left under the header, and the rows share it.
+------------------------------------------------------------ */
+@media screen and (min-width: 768px) {
+  [data-horizontal-scroll-wrap] .product-card {
+    min-height: 0;
+  }
+  [data-horizontal-scroll-wrap] .list-c-list-holder,
+  [data-horizontal-scroll-wrap] .preview-container,
+  [data-horizontal-scroll-wrap] .preview-collection,
+  [data-horizontal-scroll-wrap] .preview-list {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 0;
+  }
+  [data-horizontal-scroll-wrap] .preview-list > .preview-item {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+}
+
+/* Stacked fallback: short viewports and reduced motion.
+   Panels sit under each other at their natural height; nothing is clipped. */
+[data-horizontal-scroll-wrap].is--stacked {
+  flex-direction: column;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+[data-horizontal-scroll-wrap].is--stacked [data-horizontal-scroll-panel],
+[data-horizontal-scroll-wrap].is--stacked .horizontal__panel-inner {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+}
+
+/* ------------------------------------------------------------
+   NO MOTION / NO JS SAFETY
+   If the bundle can't start, never leave content hidden.
+------------------------------------------------------------ */
+html.plus-no-motion [data-hotspot-name][data-hotspot-status='active'] {
+  opacity: 1;
+  visibility: visible;
+}
