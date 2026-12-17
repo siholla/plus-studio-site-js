@@ -92,7 +92,9 @@ export default {
         `(min-width: ${maxDisabled + 1}px) and (min-height: ${minHeight}px)` +
         ' and (prefers-reduced-motion: no-preference)';
 
-      mm.add({ horizontal: horizontalQuery }, (context) => {
+      // gsap.matchMedia only runs a callback when at least one condition
+      // matches, so the stacked branch needs its own (negated) condition.
+      mm.add({ horizontal: horizontalQuery, stacked: `not all and ${horizontalQuery}` }, (context) => {
         if (context.conditions.horizontal) return initHorizontal(wrap, panels);
         return initStacked(wrap, panels);
       });

@@ -19,7 +19,7 @@ const THEMES = {
 // syntax ("top 33%" = section top reaches 33% down the viewport).
 const ZONES = [
   { trigger: '.about-section', start: 'top 33%', distance: 0.25, to: 'light' },
-  { trigger: '.people-section', start: 'top 82%', distance: 0.2, to: 'dark' },
+  { trigger: '.people-section', start: 'top 82%', distance: 0.45, to: 'dark' }, // was 0.2: too abrupt
   { trigger: '.price-section', start: 'top 86%', distance: 0.55, to: 'light' }
 ];
 

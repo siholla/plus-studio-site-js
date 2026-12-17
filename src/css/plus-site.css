@@ -11,9 +11,12 @@
 body {
   --plus-border-color: #ffffff;
 }
+/* !important: Webflow's .section-border.is--white / .is--black variants are
+   more specific; the old script overrode them with inline styles, so every
+   border followed the theme. This keeps that behaviour. */
 body .section-border,
 body .breaker-border {
-  background-color: var(--plus-border-color);
+  background-color: var(--plus-border-color) !important;
 }
 
 /* ------------------------------------------------------------
@@ -56,20 +59,59 @@ body .breaker-border {
    list wrap to 4–5 lines and overlap the next row. Pre-existing; needs a
    column-width change, tracked separately. */
 
-/* Stacked fallback: short viewports and reduced motion.
-   Panels sit under each other at their natural height; nothing is clipped. */
-[data-horizontal-scroll-wrap].is--stacked {
-  flex-direction: column;
-  height: auto;
-  max-height: none;
-  overflow: visible;
+/* Stacked fallback on tablet/desktop (short viewports, reduced motion).
+   Panels sit under each other at their natural height; nothing is clipped.
+   Below 768px Webflow's own mobile layout already stacks the panels. */
+@media screen and (min-width: 768px) {
+  [data-horizontal-scroll-wrap].is--stacked {
+    flex-direction: column;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+  [data-horizontal-scroll-wrap].is--stacked [data-horizontal-scroll-panel],
+  [data-horizontal-scroll-wrap].is--stacked .horizontal__panel-inner {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
 }
-[data-horizontal-scroll-wrap].is--stacked [data-horizontal-scroll-panel],
-[data-horizontal-scroll-wrap].is--stacked .horizontal__panel-inner {
-  width: 100%;
-  height: auto;
-  min-height: 0;
-  overflow: visible;
+
+/* ------------------------------------------------------------
+   MOBILE: About stacking cards
+   .about-cards-stack is a fixed 40rem wide (555px on a phone), wider than
+   the screen, which made the whole page scroll sideways on touch devices.
+   (The old hero script hid this by taking over touch scrolling.)
+------------------------------------------------------------ */
+@media screen and (max-width: 767px) {
+  .about-cards-stack {
+    max-width: 100%;
+  }
+}
+
+/* ------------------------------------------------------------
+   TABLET: product board hotspot
+   At 768-991px the "interface" hotspot sat at 32% of its list, above the
+   board image (which starts around 44%). Moved into the board's top-right
+   corner, matching its desktop placement. Pre-existing in Webflow styles.
+------------------------------------------------------------ */
+@media screen and (min-width: 768px) and (max-width: 991px) {
+  .hotspot-area__item.is--interface {
+    top: 47%;
+  }
+}
+
+/* ------------------------------------------------------------
+   iOS phone-number detection
+   iOS Safari turns phone numbers into blue underlined links. Keep the
+   tap-to-call link but let it look like the surrounding text.
+------------------------------------------------------------ */
+a[x-apple-data-detectors],
+a[href^='tel:'] {
+  color: inherit !important;
+  text-decoration: none !important;
+  font: inherit !important;
 }
 
 /* ------------------------------------------------------------

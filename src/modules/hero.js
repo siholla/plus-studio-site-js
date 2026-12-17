@@ -263,6 +263,12 @@ export default {
     if (reducedMotion) {
       finishIntro();
     } else {
+      // Safety net: never leave scrolling locked, even if the ticker was paused
+      // (e.g. the page loaded in a background tab).
+      const safety = setTimeout(() => {
+        if (!introDone) finishIntro();
+      }, (INTRO_DELAY + INTRO_DURATION + 1.5) * 1000);
+      window.addEventListener('pagehide', () => clearTimeout(safety), { once: true });
       setMotion(0);
       gsap.delayedCall(INTRO_DELAY, () => {
         const intro = { value: 0 };
