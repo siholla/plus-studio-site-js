@@ -11,6 +11,7 @@
 // reduced-motion variants use ctx.gsap.matchMedia() inside init.
 import { Observer } from 'gsap/Observer';
 import { createScroll } from './scroll.js';
+import { createAnchor } from './anchor.js';
 
 const EASE = '0.60, 0.02, 0.20, 0.97'; // the site's house curve
 
@@ -78,6 +79,10 @@ export function boot(modules, { version }) {
     }
   }
 
+  // Keep the visitor's place when pins are re-measured (resize, fullscreen).
+  // Created after the modules so its refresh listener runs after theirs.
+  const anchor = createAnchor({ ScrollTrigger, scroll });
+
   // Positions depend on web fonts; recalculate once they are in.
   document.fonts?.ready?.then(() => ScrollTrigger.refresh());
 
@@ -98,6 +103,7 @@ export function boot(modules, { version }) {
           console.warn(`[plus] cleanup of "${m.name}" failed`, err);
         }
       }
+      anchor.destroy();
       scroll.destroy();
       delete window.__PLUS_SITE__;
     }

@@ -23,9 +23,9 @@ export function createScroll({ gsap, ScrollTrigger, reducedMotion }) {
   }
 
   /** Scroll to an element, selector or y position, through Lenis when active. */
-  function scrollTo(target, { offset = 0, immediate = false, onComplete } = {}) {
+  function scrollTo(target, { offset = 0, immediate = false, force = false, onComplete } = {}) {
     if (lenis) {
-      lenis.scrollTo(target, { offset, immediate, onComplete, duration: immediate ? 0 : 1.2 });
+      lenis.scrollTo(target, { offset, immediate, force, onComplete, duration: immediate ? 0 : 1.2 });
       return;
     }
     const el = typeof target === 'string' ? document.querySelector(target) : target;
